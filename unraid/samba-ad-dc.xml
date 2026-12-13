@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>samba-ad-dc</Name>
+  <Repository>ghcr.io/sysrix/samba-ad-dc:latest</Repository>
+  <Registry>https://github.com/SysriX/samba-ad-dc/pkgs/container/samba-ad-dc</Registry>
+  <Network>br0</Network>
+  <MyIP></MyIP>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/SysriX/samba-ad-dc/issues</Support>
+  <Project>https://github.com/SysriX/samba-ad-dc</Project>
+  <Overview>Samba Active Directory Domain Controller, built from the latest stable Samba release (signature verified). It can join an existing Windows or Samba AD domain as an additional DC (SAMBA_MODE=join, e.g. to migrate away from Windows domain controllers) or create a new domain (SAMBA_MODE=provision).&#xD;
+&#xD;
+Required: network br0 with a fixed IP address, a fixed hostname (edit --hostname under Extra Parameters, max. 15 characters) and appdata paths on /mnt/cache or /mnt/diskX - NOT /mnt/user, the user share filesystem does not support the xattrs Samba needs. Remove the password variable after the first successful start.</Overview>
+  <Category>Network:Other Tools:</Category>
+  <WebUI></WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/SysriX/samba-ad-dc/main/unraid/samba-ad-dc.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/SysriX/samba-ad-dc/main/unraid/icon.png</Icon>
+  <ExtraParams>--hostname=dc2 --cap-add=SYS_ADMIN --dns=192.168.1.10 --stop-timeout=60</ExtraParams>
+  <PostArgs></PostArgs>
+  <CPUset></CPUset>
+  <DonateText></DonateText>
+  <DonateLink></DonateLink>
+  <Requires>Fixed IP on br0. Edit --hostname and --dns (IP of an existing DC for the join, later this DC itself) under Extra Parameters.</Requires>
+  <Config Name="Mode" Target="SAMBA_MODE" Default="join|provision" Mode="" Description="join = additional DC in an existing domain, provision = create a new domain. Only used on the first start." Type="Variable" Display="always" Required="true" Mask="false">join</Config>
+  <Config Name="Realm" Target="REALM" Default="" Mode="" Description="Kerberos realm / DNS domain in capitals, e.g. FIRMA.LOCAL" Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Domain (NetBIOS)" Target="DOMAIN" Default="" Mode="" Description="NetBIOS domain name, e.g. FIRMA" Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Join user" Target="JOIN_USER" Default="Administrator" Mode="" Description="Domain admin used for the join (SAMBA_MODE=join)" Type="Variable" Display="always" Required="false" Mask="false">Administrator</Config>
+  <Config Name="Join password" Target="JOIN_PASSWORD" Default="" Mode="" Description="Password of the join user. Only needed on the first start - remove it afterwards." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Admin password (provision)" Target="ADMIN_PASSWORD" Default="" Mode="" Description="Administrator password for a NEW domain (SAMBA_MODE=provision). Remove it after the first start." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="DNS forwarder" Target="DNS_FORWARDER" Default="" Mode="" Description="Upstream DNS server(s) for non-AD names, e.g. your router: 192.168.1.1" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="AD functional level" Target="FUNCTIONAL_LEVEL" Default="2016|2012_R2|2012|2008_R2" Mode="" Description="Value for 'ad dc functional level'. Must be at least the level of the existing domain. 2012 and above are marked experimental by Samba." Type="Variable" Display="advanced" Required="false" Mask="false">2016</Config>
+  <Config Name="Base schema (provision)" Target="BASE_SCHEMA" Default="2019|2012_R2|2012|2008_R2" Mode="" Description="Schema for a new domain (provision only)" Type="Variable" Display="advanced" Required="false" Mask="false">2019</Config>
+  <Config Name="Debug level" Target="SAMBA_DEBUG_LEVEL" Default="1" Mode="" Description="Samba log level 0-10" Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+  <Config Name="Config" Target="/etc/samba" Default="/mnt/cache/appdata/samba-ad-dc/etc" Mode="rw" Description="smb.conf. Use /mnt/cache or /mnt/diskX, not /mnt/user." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/samba-ad-dc/etc</Config>
+  <Config Name="Data" Target="/var/lib/samba" Default="/mnt/cache/appdata/samba-ad-dc/lib" Mode="rw" Description="AD database, SYSVOL, Kerberos keys. Use /mnt/cache or /mnt/diskX, not /mnt/user. Back this up!" Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/samba-ad-dc/lib</Config>
+  <Config Name="Logs" Target="/var/log/samba" Default="/mnt/cache/appdata/samba-ad-dc/log" Mode="rw" Description="Samba log files" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/cache/appdata/samba-ad-dc/log</Config>
+</Container>
