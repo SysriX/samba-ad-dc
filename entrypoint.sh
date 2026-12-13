@@ -34,7 +34,7 @@ EXTRA_SAMBA_OPTIONS="${EXTRA_SAMBA_OPTIONS:-}"
 PRIVATE_DIR=/var/lib/samba/private
 SMB_CONF=/etc/samba/smb.conf
 
-mkdir -p /etc/samba /var/lib/samba "$PRIVATE_DIR" /var/log/samba /var/cache/samba /run/samba
+mkdir -p /etc/samba /var/lib/samba "$PRIVATE_DIR" /var/log/samba /var/cache/samba /run/samba /run/lock/samba
 
 log "$(samba --version)"
 

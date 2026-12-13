@@ -56,7 +56,9 @@ RUN ./configure \
       --disable-spotlight \
       --with-shared-modules='!vfs_snapper' \
  && make -j"$(nproc)" \
- && make install DESTDIR=/out
+ && make install DESTDIR=/out \
+ && rm -rf /out/var /out/run \
+ && find /out -maxdepth 3 -type d
 
 # Work out which Debian packages provide the shared libraries the built
 # binaries need, so the runtime stage installs exactly those.
@@ -101,7 +103,7 @@ RUN rm -f /runtime-packages.txt \
  && ldconfig \
  && samba --version \
  && samba-tool --version \
- && mkdir -p /etc/samba /var/lib/samba /var/log/samba /var/cache/samba /run/samba
+ && mkdir -p /etc/samba /var/lib/samba /var/log/samba /var/cache/samba /run/samba /run/lock/samba
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod 0755 /usr/local/bin/entrypoint.sh
