@@ -54,6 +54,7 @@ RUN ./configure \
       --disable-glusterfs \
       --disable-cephfs \
       --disable-spotlight \
+      --with-shared-modules='!vfs_snapper' \
  && make -j"$(nproc)" \
  && make install DESTDIR=/out
 
